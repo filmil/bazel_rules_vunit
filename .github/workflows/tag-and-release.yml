@@ -44,7 +44,10 @@ jobs:
   tag:
     needs: check
     if: ${{ needs.check.outputs.changed == 'true' }}
-    runs-on: ubuntu-latest
+    # Pinned: toolchains_llvm's ld.lld needs the host's libxml2.so.2, which
+    # ubuntu-26.04 (ubuntu-latest) lacks. Return to ubuntu-latest when the LLVM
+    # toolchain is hermetic; see https://github.com/filmil/bazel_rules_nvc/issues/115.
+    runs-on: ubuntu-24.04
     outputs:
       tag_name: ${{ steps.tag_version.outputs.new_tag }}
     steps:
