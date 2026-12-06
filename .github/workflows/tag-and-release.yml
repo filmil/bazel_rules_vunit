@@ -44,9 +44,10 @@ jobs:
   tag:
     needs: check
     if: ${{ needs.check.outputs.changed == 'true' }}
-    # Pinned: toolchains_llvm's ld.lld needs the host's libxml2.so.2, which
-    # ubuntu-26.04 (ubuntu-latest) lacks. Return to ubuntu-latest when the LLVM
-    # toolchain is hermetic; see https://github.com/filmil/bazel_rules_nvc/issues/115.
+    # Pinned: the ld.lld from this repo's toolchains_llvm (MODULE.bazel) needs the
+    # host's libxml2.so.2, which ubuntu-26.04 (ubuntu-latest) lacks. Return to
+    # ubuntu-latest once MODULE.bazel uses an LLVM that does not need it; the
+    # options are in https://github.com/filmil/bazel_rules_nvc/issues/115.
     runs-on: ubuntu-24.04
     outputs:
       tag_name: ${{ steps.tag_version.outputs.new_tag }}
